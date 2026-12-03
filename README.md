@@ -15,11 +15,12 @@ Organized as a practitioner map, with NIST CSF 2.0, the NICE Workforce Framework
 
 ## Structure
 
-Plain HTML, CSS, and JavaScript. No build step, no dependencies.
+Plain HTML, CSS, and JavaScript. No build step, no dependencies, no cookies, no analytics, and nothing is sent anywhere: the only third-party request is Google Fonts.
 
 | File | Contents |
 |------|----------|
-| `index.html` | Page, styles, and the canvas/tree logic |
+| `index.html` | Page markup and styles |
+| `app.js` | Canvas, layout and animation, detail panel, search, keyboard |
 | `data-1.js` | Governance, Architecture, Identity, Network |
 | `data-2.js` | Endpoint, Cloud, Application, Data |
 | `data-3.js` | Security Operations, Threat Intel, Offensive, Cryptography |
@@ -44,4 +45,4 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Hosted on Netlify as a static site at https://cybersecurity-map-2026.netlify.app. Every push to `main` redeploys; `netlify.toml` publishes the repo root with no build step.
+Hosted on Netlify as a static site at https://cybersecurity-map-2026.netlify.app. Every push to `main` redeploys; `netlify.toml` publishes the repo root with no build step and sets the security headers (a strict Content-Security-Policy with no inline scripts, framing blocked, nosniff, a tight referrer and permissions policy).
