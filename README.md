@@ -2,6 +2,8 @@
 
 An interactive, animated map of the cybersecurity field, built as a learning aid for deciding where to focus.
 
+**Live:** https://cybersecurity-map-2026.netlify.app
+
 - **16 domains** → **125 areas** → **600+ topics**, up to four levels deep
 - Each entry has a short description; areas list related **roles**, **certifications**, and a **place to start**
 - Click a node to grow its branch; drag to pan, pinch or ⌘/Ctrl + scroll to zoom
@@ -42,4 +44,4 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Hosted on Netlify as a static site (`netlify.toml` publishes the repo root).
+Hosted on Netlify as a static site at https://cybersecurity-map-2026.netlify.app. Every push to `main` redeploys; `netlify.toml` publishes the repo root with no build step.

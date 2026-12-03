@@ -109,7 +109,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 
 /* ---------- Stage (pan/zoom canvas) ---------- */
 .stage {
-  position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  position: relative; overflow: hidden; overflow: clip; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
   background-color: var(--bg);
   background-image: radial-gradient(circle, var(--grid) 1.1px, transparent 1.4px);
   background-size: 26px 26px;
@@ -431,6 +431,8 @@ h3 .n { font-family: var(--mono); font-weight: 500; color: var(--faint); letter-
   var linksSvg = document.getElementById("links");
   var nodesEl = document.getElementById("nodes");
   var SVGNS = "http://www.w3.org/2000/svg";
+  // Focusing a node can make the browser scroll the clipped stage; the camera owns position, so undo it.
+  stage.addEventListener("scroll", function () { stage.scrollTop = 0; stage.scrollLeft = 0; });
 
   function ensureEl(n) {
     if (n.el) return;
